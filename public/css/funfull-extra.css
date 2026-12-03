@@ -1,0 +1,162 @@
+/* ==========================================================================
+   FUNFULL - komponen tambahan untuk fitur backend
+   (flash sale, ulasan platform, notifikasi, profil, pendaftaran seller, dll)
+   Dimuat langsung dari /public agar tidak perlu build ulang Vite.
+   ========================================================================== */
+:root{--fx-ink:#231F1B;--fx-mut:#6B645C;--fx-line:#F1EAD3;--fx-cream:#FEFAE8;--fx-yellow:#E9B20A;--fx-yellow-soft:#FFF3C4;--fx-orange:#F97316;--fx-green:#156137;--fx-red:#D91E2A}
+[hidden]{display:none!important}
+
+/* ---------- toast flash global ---------- */
+.fx-flash{position:fixed;top:86px;right:20px;z-index:3000;display:grid;gap:10px;max-width:min(380px,calc(100vw - 40px))}
+.fx-flash-item{display:flex;gap:10px;align-items:flex-start;padding:13px 16px;border-radius:14px;background:#fff;border:1px solid var(--fx-line);box-shadow:0 12px 30px rgba(60,40,0,.14);font-size:14px;font-weight:600;color:var(--fx-ink);animation:fxIn .25s ease}
+.fx-flash-item.ok{border-left:5px solid var(--fx-green)}.fx-flash-item.err{border-left:5px solid var(--fx-red)}
+.fx-flash-item button{margin-left:auto;border:0;background:none;font-size:18px;line-height:1;cursor:pointer;color:var(--fx-mut)}
+@keyframes fxIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+
+/* ---------- alert inline ---------- */
+.fx-alert{padding:12px 16px;border-radius:14px;font-size:14px;font-weight:600;margin-bottom:16px}
+.fx-alert.ok{background:#E8F5EC;color:var(--fx-green)}.fx-alert.err{background:#FDEBEC;color:var(--fx-red)}.fx-alert.info{background:var(--fx-yellow-soft);color:#8a6400}
+.fx-alert ul{margin:6px 0 0 18px}
+
+/* ---------- section umum ---------- */
+.fx-section{margin:56px 0 0}
+.fx-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.fx-head h2{font-size:clamp(22px,2.6vw,30px);font-weight:800;color:var(--fx-ink);margin:0}
+.fx-head p{color:var(--fx-mut);margin:4px 0 0}
+.fx-link{font-weight:700;color:var(--fx-orange);text-decoration:none}
+.fx-link:hover{text-decoration:underline}
+.fx-muted{color:var(--fx-mut);font-size:13px}
+
+/* ---------- flash sale ---------- */
+.fx-flash-banner{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.fx-flash-badge{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:var(--fx-red);color:#fff;font-weight:800;font-size:13px;letter-spacing:.04em}
+.fx-countdown{display:inline-flex;gap:6px;font-variant-numeric:tabular-nums}
+.fx-countdown b{min-width:36px;text-align:center;padding:6px 8px;border-radius:8px;background:var(--fx-ink);color:#fff;font-size:14px}
+.fx-flash-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.fx-fcard{position:relative;display:flex;flex-direction:column;background:#fff;border:2px solid var(--fx-line);border-radius:20px;overflow:hidden;box-shadow:0 6px 20px rgba(120,90,0,.06);transition:transform .2s}
+.fx-fcard:hover{transform:translateY(-3px)}
+.fx-fcard-img{position:relative;aspect-ratio:4/3;background:var(--fx-yellow-soft)}
+.fx-fcard-img img{width:100%;height:100%;object-fit:cover;display:block}
+.fx-fcard-img .fx-off{position:absolute;top:10px;left:10px;padding:5px 10px;border-radius:999px;background:var(--fx-red);color:#fff;font-weight:800;font-size:12px}
+.fx-fcard-body{padding:14px 16px 16px;display:grid;gap:8px;flex:1}
+.fx-fcard-body h3{font-size:16px;font-weight:700;margin:0;color:var(--fx-ink)}
+.fx-fcard-body .fx-store{font-size:12px;color:var(--fx-mut);font-weight:600}
+.fx-price{display:flex;align-items:baseline;gap:8px}
+.fx-price strong{color:var(--fx-red);font-size:18px;font-weight:800}
+.fx-price del{color:#A8A196;font-size:13px}
+.fx-bar{height:8px;border-radius:999px;background:#FCE7E7;overflow:hidden}
+.fx-bar span{display:block;height:100%;background:linear-gradient(90deg,#F97316,#D91E2A);border-radius:999px}
+.fx-fcard-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+.fx-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 16px;border-radius:12px;border:0;background:var(--fx-orange);color:#fff;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none;font-family:inherit}
+.fx-btn:hover{filter:brightness(.95)}.fx-btn:disabled{opacity:.5;cursor:not-allowed}
+.fx-btn.sm{padding:7px 12px;font-size:13px;border-radius:10px}
+.fx-btn.ghost{background:#fff;color:var(--fx-ink);border:1.5px solid #E4DFD2}
+.fx-btn.green{background:var(--fx-green)}.fx-btn.red{background:var(--fx-red)}.fx-btn.yellow{background:var(--fx-yellow);color:var(--fx-ink)}
+
+/* ---------- ulasan platform ---------- */
+.fx-review-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.fx-review{background:#fff;border:2px solid var(--fx-line);border-radius:18px;padding:18px;display:grid;gap:10px}
+.fx-review .fx-who{display:flex;align-items:center;gap:10px}
+.fx-ava{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--fx-yellow-soft);color:#8a6400;font-weight:800;font-size:14px;flex-shrink:0}
+.fx-stars{color:#E9A100;letter-spacing:2px;font-size:15px}
+.fx-review p{margin:0;color:var(--fx-ink);font-size:14px;line-height:1.55}
+.fx-rating-sum{display:flex;align-items:center;gap:10px;font-weight:700}
+.fx-rating-sum strong{font-size:28px}
+
+/* ---------- input bintang ---------- */
+.fx-star-input{display:inline-flex;flex-direction:row-reverse;gap:4px}
+.fx-star-input input{position:absolute;opacity:0;pointer-events:none}
+.fx-star-input label{font-size:28px;color:#E4DFD2;cursor:pointer;line-height:1;transition:color .15s}
+.fx-star-input input:checked~label,.fx-star-input label:hover,.fx-star-input label:hover~label{color:#E9A100}
+.fx-star-input input:focus-visible+label{outline:2px solid var(--fx-orange);border-radius:4px}
+
+/* ---------- form generik ---------- */
+.fx-form{display:grid;gap:14px}
+.fx-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:700px){.fx-grid2{grid-template-columns:1fr}}
+.fx-field{display:grid;gap:6px}
+.fx-field label,.fx-label{font-size:13px;font-weight:700;color:var(--fx-ink)}
+.fx-input,.fx-textarea,.fx-select{width:100%;border:2px solid #EFE7CF;border-radius:14px;background:#fff;padding:12px 14px;font:inherit;font-size:14px;color:var(--fx-ink);outline:none;box-sizing:border-box}
+.fx-textarea{min-height:96px;resize:vertical}
+.fx-input:focus,.fx-textarea:focus,.fx-select:focus{border-color:var(--fx-orange);box-shadow:0 0 0 4px rgba(249,115,22,.12)}
+.fx-error{color:var(--fx-red);font-size:12.5px;font-weight:600}
+
+/* ---------- kartu / panel ---------- */
+.fx-card{background:#fff;border:2px solid var(--fx-line);border-radius:20px;padding:22px;box-shadow:0 6px 20px rgba(120,90,0,.05)}
+.fx-card h2,.fx-card h3{margin:0 0 4px;color:var(--fx-ink)}
+.fx-card h2{font-size:20px;font-weight:800}.fx-card h3{font-size:16px;font-weight:700}
+.fx-stack{display:grid;gap:20px}
+.fx-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media(max-width:900px){.fx-two{grid-template-columns:1fr}}
+.fx-list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.fx-list li{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:12px;background:var(--fx-cream);font-size:13.5px}
+.fx-chip{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;background:var(--fx-yellow-soft);color:#8a6400;font-weight:700;font-size:12px}
+.fx-chip.green{background:#E8F5EC;color:var(--fx-green)}.fx-chip.red{background:#FDEBEC;color:var(--fx-red)}
+
+/* ---------- voucher ---------- */
+.fx-voucher-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.fx-voucher{display:flex;gap:14px;align-items:center;padding:16px;border-radius:18px;background:#fff;border:2px dashed #F2C94C}
+.fx-voucher .fx-vval{min-width:74px;text-align:center;font-weight:800;font-size:18px;color:var(--fx-orange)}
+.fx-voucher code{font-weight:800;font-size:14px;letter-spacing:.06em;background:var(--fx-yellow-soft);padding:3px 8px;border-radius:8px}
+
+/* ---------- notifikasi navbar ---------- */
+.fx-notif-wrap{position:relative}
+.fx-notif-panel{position:absolute;right:0;top:calc(100% + 10px);width:min(340px,90vw);max-height:420px;overflow:auto;background:#fff;border:1px solid var(--fx-line);border-radius:16px;box-shadow:0 18px 40px rgba(60,40,0,.18);z-index:2000;padding:8px}
+.fx-notif-panel header{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;font-weight:800;font-size:14px}
+.fx-notif-panel header button{border:0;background:none;color:var(--fx-orange);font-weight:700;cursor:pointer;font-size:12.5px}
+.fx-notif-item{display:block;padding:10px;border-radius:12px;text-decoration:none;color:var(--fx-ink);font-size:13px}
+.fx-notif-item:hover{background:var(--fx-cream)}
+.fx-notif-item.unread{background:#FFFAEB}
+.fx-notif-item strong{display:block;font-size:13.5px}
+.fx-notif-item small{color:var(--fx-mut)}
+.fx-notif-empty{padding:18px;text-align:center;color:var(--fx-mut);font-size:13px}
+
+/* ---------- lacak pesanan: ulasan & pengaduan ---------- */
+.fx-items{display:grid;gap:12px}
+.fx-item{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:12px;border-radius:16px;background:var(--fx-cream)}
+.fx-item img{width:64px;height:64px;border-radius:12px;object-fit:cover}
+.fx-item-review{grid-column:1/-1;display:grid;gap:10px;padding-top:6px;border-top:1px dashed #EADFBF}
+.fx-reply{margin-top:6px;padding:10px 12px;border-radius:12px;background:#fff;border:1px solid var(--fx-line);font-size:13px}
+.fx-reply b{color:var(--fx-green);font-size:12px}
+.fx-details summary{cursor:pointer;font-weight:700;color:var(--fx-orange);list-style:none}
+.fx-details summary::-webkit-details-marker{display:none}
+
+/* ---------- favorit (katalog/promo) ---------- */
+button.mn-favorite-mark{border:0;cursor:pointer;color:#C9C2B4}
+button.mn-favorite-mark.on{color:#ed3d55}
+.mn-card .mn-link{color:inherit;text-decoration:none}
+.mn-card .mn-sold-out{position:absolute;inset:auto 10px 10px auto;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;font-weight:700}
+.mn-card.is-off .mn-media img{filter:grayscale(.8);opacity:.7}
+.mn-store{display:block;font-size:12px;color:var(--fx-mut);font-weight:600;margin-top:2px}
+
+/* ---------- halaman status seller ---------- */
+.fx-center{min-height:70vh;display:grid;place-items:center;padding:40px 16px;background:var(--fx-cream)}
+.fx-center .fx-card{max-width:560px;text-align:center}
+.fx-status-ico{width:72px;height:72px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;font-size:34px;background:var(--fx-yellow-soft)}
+
+/* ---------- halaman profil ---------- */
+.fx-page{padding:40px 0 80px;background:var(--fx-cream);min-height:70vh;font-family:'Poppins',system-ui,sans-serif}
+.fx-page h1{font-size:clamp(24px,3vw,32px);font-weight:800;margin:0 0 20px;color:var(--fx-ink)}
+
+/* ---------- perbaikan agar tidak tertimpa style global ---------- */
+.fx-fcard-img{display:block;overflow:hidden;position:relative;aspect-ratio:4/3}
+.fx-fcard-img img{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover}
+.fx-fcard-body :is(h3,p){margin:0}
+.fx-fcard-body{gap:6px}
+.fx-fcard-foot .fx-btn{white-space:nowrap}
+.fx-review :is(p,strong){margin:0}
+.fx-head :is(h2,p){margin-top:0}
+.fx-head h2{margin-bottom:0}
+a.fx-btn,a.fx-btn:hover{color:#fff;text-decoration:none}
+a.fx-btn.ghost,a.fx-btn.yellow{color:var(--fx-ink)}
+.fx-card :is(p){margin-top:0}
+
+/* ---------- love favorit: abu-abu = belum favorit, merah = favorit (semua halaman) ---------- */
+button.mn-favorite-mark,.pr-heart{background:#fff!important;color:#BDB6A8!important;box-shadow:0 2px 8px rgba(0,0,0,.12)!important;transition:color .2s,transform .15s}
+button.mn-favorite-mark.on,.pr-heart.on{color:#E8364F!important}
+button.mn-favorite-mark:hover,.pr-heart:hover{color:#E8364F!important;opacity:.85}
+.pr-heart .heart-fill{display:block!important}
+.pr-heart .heart-line{display:none!important}
+.fx-fav-btn{display:inline-flex;align-items:center;gap:8px;cursor:pointer;background:#fff}
+.fx-fav-btn .fx-heart{width:20px;height:20px;color:#BDB6A8;transition:color .2s,transform .2s}
+.fx-fav-btn[aria-pressed="true"] .fx-heart{color:#E8364F;transform:scale(1.1)}

@@ -1,0 +1,282 @@
+/* =========================================
+   FUNFULL - BERANDA
+   ========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+.home-page {
+    --hm-cream: #FDF9E8;
+    --hm-hero: #FCE48A;
+    --hm-yellow: #E8B50A;      /* sama dengan --mn-yellow di halaman Menu */
+    --hm-yellow-d: #D2A008;
+    --hm-orange: #F97316;
+    --hm-orange-d: #E2620A;
+    --hm-ink: #231F20;
+
+    padding: 32px 0 80px;
+    font-family: 'Poppins', system-ui, sans-serif;
+    color: var(--hm-ink);
+    background: var(--hm-cream);
+    -webkit-font-smoothing: antialiased;
+
+    /* latar krem selebar layar */
+    box-shadow: 0 0 0 100vmax var(--hm-cream);
+    clip-path: inset(0 -100vmax);
+}
+
+.home-page *,
+.home-page *::before,
+.home-page *::after { box-sizing: border-box; }
+
+.home-page :where(h1, h2, h3, p) { margin: 0; }
+.home-page :is(h1, h2, h3, p) { color: inherit; }
+
+.home-page svg { display: block; }
+.home-page a { text-decoration: none; color: inherit; }
+
+.hm-wrap {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* =========================================
+   HERO
+   ========================================= */
+.hm-hero {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: 28px;
+    padding: 20px 20px 20px 40px;
+    border-radius: 34px;
+    background: var(--hm-hero);
+}
+
+@keyframes hmUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes hmZoom {
+    from { opacity: 0; transform: scale(1.08); }
+    to { opacity: 1; transform: none; }
+}
+
+.hm-hero-text h1 {
+    max-width: 480px;
+    font-size: clamp(1.65rem, 2.5vw, 2.35rem);
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    animation: hmUp .7s cubic-bezier(.2, .7, .2, 1) both;
+}
+
+.hm-hero-text p {
+    max-width: 440px;
+    margin-top: 14px;
+    font-size: .92rem;
+    font-weight: 500;
+    line-height: 1.65;
+    animation: hmUp .7s .12s cubic-bezier(.2, .7, .2, 1) both;
+}
+
+.hm-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 22px;
+    padding: 13px 24px;
+    border-radius: 16px;
+    font-size: .95rem;
+    font-weight: 600;
+    color: #fff !important;
+    background: var(--hm-orange);
+    box-shadow: 0 14px 22px -14px rgba(249, 115, 22, .9);
+    animation: hmUp .7s .24s cubic-bezier(.2, .7, .2, 1) both;
+    transition: background .15s, transform .15s, box-shadow .15s;
+}
+
+.hm-btn svg { width: 21px; height: 21px; transition: transform .2s; }
+.hm-btn:hover { background: var(--hm-orange-d); transform: translateY(-2px); box-shadow: 0 18px 28px -14px rgba(249, 115, 22, .95); }
+.hm-btn:hover svg { transform: translateX(5px); }
+.hm-btn:active { transform: scale(.97); }
+.hm-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+.hm-hero-media {
+    position: relative;
+    aspect-ratio: 2 / 1;
+    overflow: hidden;
+    border-radius: 26px;
+    background: linear-gradient(180deg, #BFE6FF 0%, #E9FAFF 62%, #C5E27E 100%);
+}
+
+.hm-hero-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    animation: hmZoom 1.1s cubic-bezier(.2, .7, .2, 1) both;
+}
+
+/* =========================================
+   KATEGORI (KULINER SESUAI SELERAMU)
+   ========================================= */
+.hm-section {
+    padding-top: 72px; /* jarak lega antara hero banner atas dan judul Kuliner sesuai seleramu */
+    scroll-margin-top: 90px;
+}
+
+.hm-title {
+    margin-bottom: 22px; /* jarak pas antara judul dan 3 kartu di bawahnya */
+    font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--hm-ink);
+}
+
+.hm-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(18px, 2.6vw, 28px);
+}
+
+.hm-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 175px;
+    padding: 24px 24px 26px;
+    border-radius: 30px;
+    border: 1px solid #F7D44C;
+    text-align: center;
+    color: var(--hm-ink);
+    background: linear-gradient(145deg, #F7CA18 0%, #E8B50A 100%);
+    box-shadow: 0 12px 26px -18px rgba(160, 110, 0, .55);
+    transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+}
+
+.hm-card:hover {
+    transform: translateY(-6px);
+    background: linear-gradient(145deg, #FAD126 0%, #EDB80F 100%);
+    box-shadow: 0 24px 34px -20px rgba(150, 105, 0, .75);
+}
+
+.hm-card:focus-visible { outline: 3px solid var(--hm-orange); outline-offset: 3px; }
+
+.hm-card-ico {
+    order: -1;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 2px;
+    border-radius: 18px;
+    background: #FFFFFF;
+    color: var(--hm-orange);
+    box-shadow: 0 8px 16px -10px rgba(120, 80, 0, .45);
+    transition: transform .3s cubic-bezier(.2, .8, .2, 1), background .25s, color .25s;
+}
+
+.hm-card-ico svg {
+    width: 26px;
+    height: 26px;
+    stroke-width: 2.2;
+}
+
+.hm-card:hover .hm-card-ico {
+    transform: scale(1.1) rotate(-6deg);
+    background: var(--hm-orange);
+    color: #FFFFFF;
+}
+
+.hm-card h3 {
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--hm-ink);
+}
+
+.hm-card p {
+    max-width: 270px;
+    font-size: .8rem;
+    font-weight: 500;
+    line-height: 1.55;
+    color: #3F3722;
+}
+
+/* muncul saat di-scroll (hanya aktif jika JavaScript jalan) */
+.hm-js .hm-reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1), background .25s, box-shadow .25s;
+    transition-delay: var(--d, 0s), var(--d, 0s), 0s, 0s;
+}
+
+.hm-js .hm-reveal.in { opacity: 1; transform: none; }
+.hm-js .hm-reveal.in:hover { transform: translateY(-6px); transition-delay: 0s; }
+
+/* =========================================
+   RESPONSIF
+   ========================================= */
+@media (max-width: 960px) {
+    .hm-hero {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        padding: 28px 22px 22px;
+    }
+
+    .hm-hero-text h1,
+    .hm-hero-text p { max-width: none; }
+
+    .hm-hero-media { aspect-ratio: 16 / 8; }
+    .hm-section { padding-top: 56px; }
+    .hm-title { margin-bottom: 20px; }
+    .hm-card { min-height: 155px; padding: 20px 18px 22px; border-radius: 26px; }
+}
+
+@media (max-width: 760px) {
+    .hm-grid { grid-template-columns: 1fr; gap: 14px; }
+
+    .hm-card {
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 16px;
+        min-height: 0;
+        padding: 18px 20px;
+        text-align: left;
+        border-radius: 24px;
+    }
+
+    .hm-card h3 { font-size: 1.05rem; }
+    .hm-card-ico { width: 52px; height: 52px; margin-bottom: 0; flex-shrink: 0; order: -1; border-radius: 16px; }
+    .hm-card-ico svg { width: 25px; height: 25px; }
+    .hm-card > h3,
+    .hm-card > p { flex: 1; }
+}
+
+@media (max-width: 560px) {
+    .home-page { padding: 20px 0 56px; }
+    .hm-wrap { padding: 0 14px; }
+    .hm-hero { padding: 24px 16px 16px; border-radius: 28px; }
+    .hm-hero-media { border-radius: 22px; }
+    .hm-btn { width: 100%; justify-content: center; }
+    .hm-section { padding-top: 46px; }
+    .hm-title { margin-bottom: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hm-hero-text h1,
+    .hm-hero-text p,
+    .hm-btn,
+    .hm-hero-media img { animation: none; }
+
+    .hm-card,
+    .hm-card-ico,
+    .hm-js .hm-reveal { transition: none; }
+
+    .hm-js .hm-reveal { opacity: 1; transform: none; }
+}

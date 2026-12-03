@@ -1,0 +1,530 @@
+/* ==========================================================================
+   FUNFULL - HALAMAN PESANAN (v2)
+   Keranjang · Data Pemesanan · Pembayaran · Riwayat Pesanan · Lacak Pesanan
+   Semua class berawalan "ff-". Ganti SELURUH isi file CSS lama dengan ini.
+
+   Perbaikan v2:
+   - Reset margin memakai :where() (specificity 0) supaya margin heading tidak
+     lagi tertimpa -> jarak antar bagian form sekarang benar.
+   - Warna link/tombol tidak lagi tertimpa aturan "a { color: inherit }".
+   - Semua ukuran font, ikon, dan elemen diperkecil agar tidak terlalu menonjol.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+/* ---------- DASAR ---------- */
+.ff-page {
+    --ff-cream: #FEFAE8;
+    --ff-orange: #F97316;
+    --ff-orange-d: #EA6A0C;
+    --ff-yellow: #E9B20A;
+    --ff-yellow-soft: #FCE592;
+    --ff-green: #156137;
+    --ff-red: #EE1D25;
+    --ff-ink: #231F1B;
+    --ff-mut: #6B645C;
+    --ff-line: #F3EDDA;
+
+    min-height: 70vh;
+    padding: 40px 0 80px;
+    background: var(--ff-cream);
+    color: var(--ff-ink);
+    font-family: 'Poppins', system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+.ff-page, .ff-page *, .ff-page *::before, .ff-page *::after { box-sizing: border-box; }
+
+/* reset margin & link: specificity 0 supaya class .ff-* di bawah selalu menang */
+:where(.ff-page) :where(h1, h2, h3, p) { margin: 0; }
+:where(.ff-page) :where(a) { color: inherit; text-decoration: none; }
+/* paksa warna teks mengikuti halaman (melawan style global p / h1 / h2) */
+.ff-page :is(h1, h2, h3, p) { color: inherit; }
+.ff-page [hidden] { display: none !important; }
+
+.ff-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0; }
+
+.ff-ico { width: 22px; height: 22px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.ff-title { margin-bottom: 24px; font-size: clamp(24px, 3vw, 32px); font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
+.ff-title-row { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+.ff-title-row .ff-title { margin-bottom: 0; }
+.ff-title-star { width: 36px; height: 36px; flex-shrink: 0; display: grid; place-items: center; border-radius: 50%; background: var(--ff-yellow); color: #fff; }
+.ff-title-star .ff-ico { width: 20px; height: 20px; fill: currentColor; stroke: none; }
+
+.ff-card { background: #fff; border: 2px solid var(--ff-line); border-radius: 20px; box-shadow: 0 6px 20px rgba(120, 90, 0, .05); }
+
+/* ---------- STEPPER ---------- */
+.ff-steps { display: flex; justify-content: space-around; align-items: center; gap: 12px; max-width: 900px; margin: 0 auto 32px; }
+.ff-step { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.ff-step-n { width: 34px; height: 34px; flex-shrink: 0; display: grid; place-items: center; border: 2px solid #9A938A; border-radius: 50%; color: #4A443D; font-size: 15px; font-weight: 700; }
+.ff-step.is-on .ff-step-n { border-color: var(--ff-orange); background: var(--ff-orange); color: #fff; }
+
+/* ---------- LAYOUT 2 KOLOM ---------- */
+.ff-layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr); gap: 28px; align-items: start; }
+
+/* ---------- FORM: pembungkus dengan jarak konsisten ---------- */
+.ff-form { display: grid; gap: 28px; }
+.ff-block { min-width: 0; }
+.ff-fields { display: grid; gap: 14px; }
+.ff-h2 { margin-bottom: 14px; font-size: 18px; font-weight: 700; line-height: 1.3; letter-spacing: -0.005em; }
+.ff-h2 small { margin-left: 4px; font-size: 14px; font-weight: 500; color: var(--ff-mut); }
+
+.ff-field { position: relative; }
+.ff-field > .ff-ico { position: absolute; left: 20px; top: 27px; width: 22px; height: 22px; transform: translateY(-50%); color: #4A443D; pointer-events: none; }
+.ff-input, .ff-textarea {
+    display: block; width: 100%; border: 2px solid var(--ff-line); border-radius: 16px; background: #fff; color: var(--ff-ink);
+    box-shadow: 0 3px 12px rgba(120, 90, 0, .04); font: inherit; font-size: 15px; outline: none;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+.ff-input { height: 54px; padding: 0 18px 0 56px; }
+.ff-textarea { min-height: 112px; padding: 14px 18px; resize: vertical; line-height: 1.6; }
+.ff-input::placeholder, .ff-textarea::placeholder { color: #A8A196; }
+.ff-input:focus, .ff-textarea:focus { border-color: var(--ff-orange); box-shadow: 0 0 0 4px rgba(249, 115, 22, .12); }
+
+.ff-radio-group { display: flex; flex-wrap: wrap; gap: 14px 28px; }
+.ff-radio-opt { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; cursor: pointer; }
+.ff-radio-opt input, .ff-pay-opt input { position: absolute; opacity: 0; pointer-events: none; }
+
+.ff-radio { width: 24px; height: 24px; flex-shrink: 0; display: grid; place-items: center; border: 2px solid #C3BDB1; border-radius: 50%; background: #fff; transition: border-color .15s ease; }
+.ff-radio::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--ff-orange); transform: scale(0); transition: transform .15s ease; }
+.ff-radio-opt input:checked + .ff-radio,
+.ff-pay-opt input:checked + .ff-pay-face .ff-radio { border-color: var(--ff-orange); }
+.ff-radio-opt input:checked + .ff-radio::after,
+.ff-pay-opt input:checked + .ff-pay-face .ff-radio::after { transform: scale(1); }
+.ff-radio-opt input:focus-visible + .ff-radio,
+.ff-pay-opt input:focus-visible + .ff-pay-face { outline: 3px solid rgba(249, 115, 22, .35); outline-offset: 2px; }
+
+/* ---------- RINGKASAN (kartu kanan) ---------- */
+.ff-sum { position: sticky; top: 100px; padding: 22px 24px 24px; overflow: hidden; }
+.ff-sum-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+.ff-sum-head h2 { font-size: 19px; font-weight: 700; letter-spacing: -0.005em; }
+.ff-sum-head span { font-size: 12px; font-weight: 500; color: var(--ff-mut); }
+.ff-sum-item { display: grid; grid-template-columns: 62px minmax(0, 1fr) auto; align-items: center; gap: 14px; margin-top: 14px; }
+.ff-sum-item img { width: 62px; height: 62px; object-fit: cover; border-radius: 12px; background: #EFE9D2; }
+.ff-sum-item p { font-size: 14px; font-weight: 500; line-height: 1.4; }
+.ff-sum-item b { font-size: 14px; font-weight: 700; white-space: nowrap; }
+.ff-sum-rows { display: grid; gap: 10px; margin-top: 20px; }
+.ff-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; font-weight: 500; }
+.ff-row b { font-weight: 700; }
+.ff-sum-total { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 16px -24px 0; padding: 14px 24px; background: #FDF8E2; font-size: 15px; font-weight: 700; }
+.ff-sum-total b { color: #E60000; font-size: 18px; font-weight: 800; }
+
+.ff-cta {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    width: 100%; margin-top: 18px; padding: 14px 20px;
+    border: 0; border-radius: 14px; background: var(--ff-orange); color: #fff;
+    font: inherit; font-size: 15px; font-weight: 600; line-height: 1.3; cursor: pointer;
+    transition: background-color .15s ease, transform .15s ease;
+}
+.ff-cta:hover { background: var(--ff-orange-d); transform: translateY(-1px); }
+.ff-cta:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+.ff-cta .ff-ico { width: 20px; height: 20px; }
+
+.ff-back { display: inline-flex; align-items: center; gap: 10px; margin-top: 26px; font-size: 15px; font-weight: 600; }
+.ff-back .ff-ico { width: 20px; height: 20px; }
+.ff-back:hover { color: var(--ff-orange-d); }
+
+/* ---------- KERANJANG ---------- */
+.ff-cart-list { padding: 6px 22px; }
+.ff-cart-item { position: relative; display: grid; grid-template-columns: 96px minmax(0, 1fr) auto auto; align-items: center; gap: 18px; padding: 16px 0; }
+.ff-cart-item + .ff-cart-item { border-top: 1px solid var(--ff-line); }
+.ff-cart-item img { width: 96px; height: 96px; object-fit: cover; border-radius: 14px; background: #EFE9D2; }
+.ff-cart-name { font-size: 17px; font-weight: 700; line-height: 1.3; }
+.ff-page .ff-cart-price { margin-top: 4px; color: #E60000; font-size: 15px; font-weight: 700; }
+.ff-qty { display: inline-flex; align-items: center; gap: 12px; padding: 6px 12px; border-radius: 999px; background: var(--ff-yellow-soft); }
+.ff-qty button { display: grid; padding: 0; border: 0; background: none; color: #2B2621; cursor: pointer; }
+.ff-qty button:disabled { opacity: .35; cursor: not-allowed; }
+.ff-qty .ff-ico { width: 22px; height: 22px; stroke-width: 1.8; }
+.ff-qty span { min-width: 16px; font-size: 15px; font-weight: 700; text-align: center; }
+.ff-del { display: grid; padding: 8px; border: 0; border-radius: 10px; background: none; color: #2B2621; cursor: pointer; transition: background-color .15s ease, color .15s ease; }
+.ff-del:hover { background: #FDECEC; color: #D91E2A; }
+.ff-del .ff-ico { width: 24px; height: 24px; stroke-width: 1.7; }
+
+.ff-empty { display: grid; justify-items: center; padding: 40px 20px; text-align: center; }
+.ff-empty-ico { width: 60px; height: 60px; display: grid; place-items: center; margin-bottom: 14px; border-radius: 50%; background: var(--ff-yellow-soft); color: #8A6A00; }
+.ff-empty-ico .ff-ico { width: 28px; height: 28px; }
+.ff-empty h3 { font-size: 17px; font-weight: 700; }
+.ff-page .ff-empty p { margin-top: 4px; font-size: 14px; color: var(--ff-mut); }
+.ff-empty .ff-cta { width: auto; margin-top: 16px; padding: 11px 26px; font-size: 14px; }
+
+/* ---------- PEMBAYARAN ---------- */
+.ff-pay-list { display: grid; gap: 6px; }
+.ff-pay-head { display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px 2px; border: 0; background: none; color: var(--ff-ink); font: inherit; font-size: 16px; font-weight: 600; text-align: left; cursor: pointer; }
+.ff-pay-head .lead { width: 30px; height: 30px; color: var(--ff-yellow); stroke-width: 1.6; }
+.ff-pay-head .caret { width: 22px; height: 22px; margin-left: auto; margin-right: 4px; color: #4A443D; transition: transform .2s ease; }
+.ff-pay-head[aria-expanded="false"] .caret { transform: rotate(180deg); }
+
+.ff-pay-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 6px 0 14px 42px; }
+.ff-pay-opt { position: relative; display: block; cursor: pointer; }
+.ff-pay-face {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 58px; padding: 0 18px;
+    border: 2px solid var(--ff-line); border-radius: 16px; background: #fff; box-shadow: 0 3px 12px rgba(120, 90, 0, .04);
+    transition: border-color .15s ease, background-color .15s ease;
+}
+.ff-pay-opt:hover .ff-pay-face { border-color: #F6C8A0; }
+.ff-pay-opt input:checked + .ff-pay-face { border-color: var(--ff-orange); background: #FFFCF8; }
+
+.ff-logo { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; line-height: 1; }
+.ff-logo.bca { color: #0A66B2; font-style: italic; letter-spacing: -0.04em; }
+.ff-logo.bri { color: #1B4F9C; }
+.ff-logo.dana { color: #118EEA; font-size: 17px; letter-spacing: .14em; }
+.ff-logo.spay { color: #EE4D2D; font-size: 17px; }
+
+.ff-pay-row .ff-pay-face { height: auto; padding: 12px 2px; border: 0; border-radius: 14px; background: transparent; box-shadow: none; }
+.ff-pay-row:hover .ff-pay-face { background: rgba(255, 255, 255, .6); }
+.ff-pay-row input:checked + .ff-pay-face { background: #fff; }
+.ff-pay-row-main { display: flex; align-items: center; gap: 12px; }
+.ff-pay-row-main .lead { width: 30px; height: 30px; color: var(--ff-yellow); stroke-width: 1.6; }
+.ff-pay-row-main strong { display: block; font-size: 16px; font-weight: 600; line-height: 1.35; }
+.ff-pay-row-main strong em { font-style: normal; font-weight: 500; }
+.ff-pay-row-main small { display: block; margin-top: 1px; font-size: 13px; font-weight: 500; color: var(--ff-mut); }
+
+/* ---------- MODAL ---------- */
+.ff-modal { position: fixed; inset: 0; z-index: 9999; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(35, 31, 27, .55); font-family: 'Poppins', system-ui, sans-serif; }
+.ff-modal.is-open { display: flex; }
+.ff-modal-box { width: 100%; max-width: 400px; padding: 32px 26px 24px; border-radius: 22px; background: #fff; text-align: center; box-shadow: 0 20px 60px rgba(0, 0, 0, .18); animation: ff-pop .25s ease; }
+@keyframes ff-pop { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+.ff-modal-ico { width: 60px; height: 60px; display: grid; place-items: center; margin: 0 auto 16px; border-radius: 50%; background: #E3F2E8; color: var(--ff-green); }
+.ff-modal-ico .ff-ico { width: 30px; height: 30px; stroke-width: 2.4; }
+.ff-modal-box h2 { margin: 0; font-size: 19px; font-weight: 700; }
+.ff-modal-box p { margin: 8px 0 20px; font-size: 13px; line-height: 1.7; color: var(--ff-mut); }
+.ff-modal-box .ff-cta { margin-top: 0; color: #fff; text-decoration: none; }
+.ff-modal-close { margin-top: 12px; padding: 6px; border: 0; background: none; color: var(--ff-mut); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+
+/* ---------- RIWAYAT PESANAN ---------- */
+.ff-tabs { display: flex; gap: clamp(22px, 4vw, 48px); margin-bottom: 18px; padding: 0 6px; overflow-x: auto; scrollbar-width: none; }
+.ff-tabs::-webkit-scrollbar { display: none; }
+.ff-tab { position: relative; flex-shrink: 0; padding: 6px 2px 10px; border: 0; background: none; color: #5E574F; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; transition: color .15s ease; }
+.ff-tab:hover { color: var(--ff-orange-d); }
+.ff-tab.is-active { color: var(--ff-orange); }
+.ff-tab.is-active::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; border-radius: 3px; background: var(--ff-orange); }
+
+.ff-orders { padding: 6px 0; }
+.ff-order {
+    display: grid; align-items: center; gap: 4px 20px; padding: 16px 26px;
+    grid-template-columns: auto minmax(0, 1fr) auto auto auto;
+    grid-template-areas: "ico info pill price chev";
+    transition: background-color .15s ease;
+}
+.ff-order + .ff-order { border-top: 1px solid #F7F1DF; }
+.ff-order:hover { background: #FFFCF0; }
+.ff-order-ico { grid-area: ico; color: var(--ff-yellow); }
+.ff-order-ico .ff-ico { width: 38px; height: 38px; stroke-width: 1.5; }
+.ff-order-info { grid-area: info; min-width: 0; }
+.ff-order-code { font-size: 16px; font-weight: 700; letter-spacing: -0.005em; }
+.ff-page .ff-order-meta { margin-top: 1px; font-size: 13px; font-weight: 500; color: var(--ff-mut); }
+.ff-order .ff-pill { grid-area: pill; }
+.ff-order-price { grid-area: price; min-width: 100px; font-size: 16px; font-weight: 700; text-align: right; white-space: nowrap; }
+.ff-order > .ff-ico { grid-area: chev; width: 22px; height: 22px; color: #55504A; }
+
+.ff-pill { display: inline-flex; align-items: center; justify-content: center; min-width: 96px; padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+.ff-pill.completed { background: var(--ff-green); color: #fff; }
+.ff-pill.processing { background: var(--ff-yellow-soft); color: #E11D1D; }
+.ff-pill.cancelled { background: var(--ff-red); color: #fff; }
+
+/* ---------- LACAK PESANAN ---------- */
+.ff-track { margin-bottom: 18px; padding: 30px 20px 26px; border-radius: 22px; background: var(--ff-yellow); }
+.ff-track-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ff-tstep { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; color: #231F1B; }
+.ff-tstep:not(:first-child)::before { content: ""; position: absolute; top: 28px; right: 50%; width: 100%; height: 2px; background: #231F1B; }
+.ff-tstep.is-done:not(:first-child)::before,
+.ff-tstep.is-now:not(:first-child)::before { background: #fff; }
+.ff-tstep-ico { position: relative; z-index: 1; width: 56px; height: 56px; display: grid; place-items: center; border: 2px solid #231F1B; border-radius: 50%; color: #231F1B; }
+.ff-tstep-ico .ff-ico { width: 28px; height: 28px; stroke-width: 1.8; }
+.ff-tstep.is-done .ff-tstep-ico,
+.ff-tstep.is-now .ff-tstep-ico { border-color: #fff; background: #fff; color: var(--ff-yellow); }
+.ff-tstep.is-done .ff-tstep-ico .ff-ico,
+.ff-tstep.is-now .ff-tstep-ico .ff-ico { stroke-width: 2.6; }
+.ff-tstep strong { margin-top: 4px; font-size: 14px; font-weight: 500; line-height: 1.3; }
+.ff-tstep.is-done strong, .ff-tstep.is-now strong { font-weight: 700; }
+.ff-tstep span { font-size: 14px; font-weight: 500; }
+
+.ff-track-order { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto auto; align-items: center; gap: 18px; padding: 18px 22px 18px 18px; }
+.ff-track-order img { width: 96px; height: 96px; object-fit: cover; border-radius: 14px; background: #EFE9D2; }
+.ff-track-code { font-size: 17px; font-weight: 700; letter-spacing: -0.005em; }
+.ff-track-items { margin-top: 6px; font-size: 14px; font-weight: 500; }
+.ff-track-total { margin-top: 6px; font-size: 15px; font-weight: 700; }
+.ff-track-side { display: flex; flex-direction: column; align-items: flex-end; gap: 14px; }
+.ff-track-price { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; }
+.ff-track-order > .ff-ico { width: 22px; height: 22px; color: #55504A; }
+
+/* ---------- RESPONSIF ---------- */
+@media (max-width: 960px) {
+    .ff-layout { grid-template-columns: minmax(0, 1fr); }
+    .ff-sum { position: static; }
+}
+
+@media (max-width: 720px) {
+    .ff-page { padding: 28px 0 60px; }
+    .ff-card { border-radius: 18px; }
+
+    .ff-pay-body { grid-template-columns: minmax(0, 1fr); padding-left: 0; }
+
+    .ff-order {
+        padding: 14px 16px; gap: 8px 12px;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        grid-template-areas: "ico info chev" ". pill price";
+    }
+    .ff-order-ico .ff-ico { width: 32px; height: 32px; }
+    .ff-order-price { min-width: 0; font-size: 15px; }
+    .ff-order-code { font-size: 15px; }
+
+    .ff-track { padding: 24px 8px 20px; border-radius: 18px; }
+    .ff-tstep:not(:first-child)::before { top: 22px; }
+    .ff-tstep-ico { width: 44px; height: 44px; }
+    .ff-tstep-ico .ff-ico { width: 22px; height: 22px; }
+    .ff-tstep strong, .ff-tstep span { font-size: 11px; }
+
+    .ff-track-order { grid-template-columns: 72px minmax(0, 1fr); gap: 12px; padding: 14px; }
+    .ff-track-order img { width: 72px; height: 72px; }
+    .ff-track-order > .ff-ico { display: none; }
+    .ff-track-side { grid-column: 1 / -1; flex-direction: row-reverse; align-items: center; justify-content: space-between; gap: 12px; }
+    .ff-track-code { font-size: 15px; }
+    .ff-track-price { font-size: 18px; }
+}
+
+@media (max-width: 640px) {
+    .ff-steps { gap: 6px; margin-bottom: 26px; }
+    .ff-step { flex-direction: column; gap: 6px; font-size: 11px; text-align: center; }
+    .ff-step-n { width: 30px; height: 30px; font-size: 13px; }
+
+    .ff-cart-list { padding: 4px 14px; }
+    .ff-cart-item { grid-template-columns: 76px minmax(0, 1fr); gap: 6px 14px; align-items: start; padding: 14px 0; }
+    .ff-cart-item img { width: 76px; height: 76px; border-radius: 12px; grid-row: span 2; }
+    .ff-cart-name { font-size: 15px; }
+    .ff-page .ff-cart-price { font-size: 14px; }
+    .ff-cart-item .ff-qty { justify-self: start; gap: 10px; padding: 4px 10px; }
+    .ff-cart-item .ff-qty .ff-ico { width: 20px; height: 20px; }
+    .ff-cart-item .ff-del { position: absolute; top: 8px; right: -6px; }
+    .ff-cart-item .ff-cart-info { padding-right: 30px; }
+
+    .ff-sum { padding: 20px 18px 20px; }
+    .ff-sum-total { margin: 16px -18px 0; padding: 14px 18px; }
+
+    .ff-form { gap: 24px; }
+    .ff-h2 { font-size: 17px; }
+    .ff-input { height: 50px; }
+    .ff-field > .ff-ico { top: 25px; }
+}
+
+/* =========================================
+   PENYESUAIAN JARAK HALAMAN PESANAN
+   Lebih lega, tetapi tetap compact
+   ========================================= */
+
+/* Jarak utama halaman */
+.ff-page {
+    padding-top: 46px;
+    padding-bottom: 76px;
+}
+
+/* Jarak judul dengan konten */
+.ff-title {
+    margin-bottom: 28px;
+}
+
+.ff-title-row {
+    margin-bottom: 26px;
+    gap: 14px;
+}
+
+/* Jarak antar tahapan checkout */
+.ff-steps {
+    margin-bottom: 38px;
+    gap: 18px;
+}
+
+.ff-step {
+    gap: 12px;
+}
+
+/* Jarak antara kolom kiri dan kanan */
+.ff-layout {
+    gap: 30px;
+}
+
+/* Jarak antarbagian form */
+.ff-form {
+    gap: 30px;
+}
+
+.ff-fields {
+    gap: 17px;
+}
+
+/* Judul bagian dan kolom input */
+.ff-h2 {
+    margin-bottom: 17px;
+    font-size: 18px;
+}
+
+.ff-field > .ff-ico {
+    left: 18px;
+}
+
+.ff-input {
+    height: 56px;
+    padding-left: 54px;
+}
+
+.ff-textarea {
+    min-height: 120px;
+}
+
+/* Kartu ringkasan */
+.ff-sum {
+    padding: 24px 25px 25px;
+}
+
+.ff-sum-head {
+    margin-bottom: 10px;
+}
+
+.ff-sum-item {
+    margin-top: 17px;
+    gap: 15px;
+}
+
+.ff-sum-rows {
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.ff-sum-total {
+    margin-top: 19px;
+    padding-top: 16px;
+    padding-bottom: 16px;
+}
+
+/* Tombol utama */
+.ff-cta {
+    margin-top: 20px;
+    padding: 15px 20px;
+}
+
+/* Jarak pada halaman keranjang */
+.ff-cart-list {
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+.ff-cart-item {
+    gap: 20px;
+    padding-top: 19px;
+    padding-bottom: 19px;
+}
+
+.ff-cart-name {
+    line-height: 1.45;
+}
+
+/* Jarak halaman pembayaran */
+.ff-pay-list {
+    gap: 10px;
+}
+
+.ff-pay-body {
+    gap: 14px;
+    padding-top: 9px;
+    padding-bottom: 17px;
+}
+
+.ff-pay-face {
+    height: 60px;
+}
+
+/* Jarak tab riwayat pesanan */
+.ff-tabs {
+    margin-bottom: 22px;
+}
+
+.ff-order {
+    padding-top: 19px;
+    padding-bottom: 19px;
+}
+
+/* Jarak informasi lacak pesanan */
+.ff-track {
+    margin-bottom: 22px;
+}
+
+.ff-track-order {
+    gap: 20px;
+    padding: 20px 24px;
+}
+
+/* =========================================
+   PENYESUAIAN HP
+   ========================================= */
+
+@media (max-width: 720px) {
+    .ff-page {
+        padding-top: 32px;
+        padding-bottom: 55px;
+    }
+
+    .ff-steps {
+        margin-bottom: 30px;
+        gap: 10px;
+    }
+
+    .ff-layout {
+        gap: 22px;
+    }
+
+    .ff-form {
+        gap: 25px;
+    }
+
+    .ff-fields {
+        gap: 15px;
+    }
+
+    .ff-sum {
+        padding: 21px 19px;
+    }
+
+    .ff-cart-item {
+        padding-top: 16px;
+        padding-bottom: 16px;
+        gap: 8px 15px;
+    }
+
+    .ff-order {
+        padding-top: 16px;
+        padding-bottom: 16px;
+    }
+}
+
+@media (max-width: 640px) {
+    .ff-title {
+        margin-bottom: 22px;
+    }
+
+    .ff-title-row {
+        margin-bottom: 22px;
+    }
+
+    .ff-steps {
+        margin-bottom: 26px;
+    }
+
+    .ff-fields {
+        gap: 14px;
+    }
+
+    .ff-sum-rows {
+        gap: 11px;
+    }
+
+    .ff-cart-list {
+        padding: 6px 14px;
+    }
+
+    .ff-track-order {
+        gap: 12px;
+        padding: 15px;
+    }
+}

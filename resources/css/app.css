@@ -1,0 +1,343 @@
+
+/* =========================================
+   FUNFULL - GLOBAL DESIGN SYSTEM
+   ========================================= */
+
+/* 1. GOOGLE FONT */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap');
+
+@import './navbar.css';
+@import './footer.css';
+@import './beranda.css';
+@import './katalog.css';
+@import './promo.css';
+@import './detail-menu.css';
+@import './checkout.css';
+@import './auth.css';
+@import './dashboard.css';
+
+/* 2. GLOBAL COLOR VARIABLES */
+:root {
+    /* Background */
+    --color-background: #FFFDF4;
+    --color-background-soft: #FFFBE9;
+    --color-surface: #FFFFFF;
+
+    /* Brand */
+    --color-primary: #F5B800;
+    --color-primary-hover: #EAB308;
+    --color-primary-soft: #FFF3C4;
+
+    /* Accent */
+    --color-green: #156137;
+    --color-green-light: #E8F5EC;
+    --color-red: #D91E2A;
+    --color-red-light: #FDEBEC;
+    --color-orange: #F97316;
+
+    /* Text */
+    --color-text: #18181B;
+    --color-text-secondary: #71717A;
+    --color-text-light: #A1A1AA;
+
+    /* Border */
+    --color-border: #F0EDE3;
+    --color-border-strong: #E4DFD2;
+
+    /* Typography */
+    --font-primary: 'Plus Jakarta Sans', sans-serif;
+
+    /* Border Radius */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
+    --radius-2xl: 24px;
+    --radius-3xl: 32px;
+    --radius-full: 9999px;
+
+    /* Shadow */
+    --shadow-soft: 0 4px 20px rgba(24, 24, 27, 0.04);
+    --shadow-card: 0 8px 30px rgba(24, 24, 27, 0.06);
+    --shadow-hover: 0 12px 35px rgba(24, 24, 27, 0.10);
+
+    /* Transition */
+    --transition: all 0.25s ease;
+}
+
+
+/* 3. RESET CSS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    font-family: var(--font-primary);
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-size: 14px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+
+/* 4. GLOBAL CONTAINER */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-left: 24px;
+    padding-right: 24px;
+}
+
+
+/* 5. GLOBAL TYPOGRAPHY */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--color-text);
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+h1 {
+    font-size: clamp(32px, 5vw, 52px);
+}
+
+h2 {
+    font-size: clamp(25px, 3vw, 36px);
+}
+
+h3 {
+    font-size: 20px;
+}
+
+p {
+    color: var(--color-text-secondary);
+}
+
+
+/* 6. GLOBAL BUTTON */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 24px;
+    border: none;
+    border-radius: var(--radius-full);
+    font-weight: 700;
+    font-size: 14px;
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-text);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-primary-hover);
+    transform: translateY(-2px);
+}
+
+.btn-green {
+    background-color: var(--color-green);
+    color: var(--color-surface);
+}
+
+.btn-green:hover {
+    opacity: 0.9;
+}
+
+.btn-outline {
+    background-color: transparent;
+    border: 1px solid var(--color-border-strong);
+    color: var(--color-text);
+}
+
+.btn-outline:hover {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary-soft);
+}
+
+.btn-danger {
+    background-color: var(--color-red);
+    color: var(--color-surface);
+}
+
+
+/* 7. GLOBAL CARD */
+.card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-soft);
+    transition: var(--transition);
+}
+
+.card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+}
+
+
+/* 8. GLOBAL BADGE */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 13px;
+    border-radius: var(--radius-full);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.badge-yellow {
+    background-color: var(--color-primary-soft);
+    color: #805D00;
+}
+
+.badge-green {
+    background-color: var(--color-green-light);
+    color: var(--color-green);
+}
+
+.badge-red {
+    background-color: var(--color-red-light);
+    color: var(--color-red);
+}
+
+
+/* 9. GLOBAL FORM */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.form-label {
+    color: var(--color-text);
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.form-control {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 16px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-md);
+    outline: none;
+    color: var(--color-text);
+    transition: var(--transition);
+}
+
+.form-control::placeholder {
+    color: var(--color-text-light);
+}
+
+.form-control:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(245, 184, 0, 0.15);
+}
+
+
+/* 10. PRICE */
+.price {
+    color: var(--color-red);
+    font-weight: 800;
+}
+
+.old-price {
+    color: var(--color-text-light);
+    text-decoration: line-through;
+    font-size: 12px;
+}
+
+
+/* 11. SECTION SPACING */
+.section {
+    padding-top: 70px;
+    padding-bottom: 70px;
+}
+
+.section-heading {
+    margin-bottom: 32px;
+}
+
+.section-heading p {
+    margin-top: 8px;
+}
+
+
+/* 12. RESPONSIVE GLOBAL */
+@media (max-width: 768px) {
+    .container {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .section {
+        padding-top: 45px;
+        padding-bottom: 45px;
+    }
+
+    .section-heading {
+        margin-bottom: 24px;
+    }
+
+    .btn {
+        padding: 12px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        font-size: 13px;
+    }
+
+    .container {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+}

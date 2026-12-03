@@ -1,0 +1,488 @@
+/* =========================================
+   FUNFULL - PROMO (PROPORSIONAL & COMPACT)
+   ========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+.promo-page {
+    --pr-cream: #FDF9E8;
+    --pr-yellow: #E8B50A;
+    --pr-yellow-d: #D2A008;
+    --pr-yellow-soft: #FFF1B8;
+    --pr-orange: #F97316;
+    --pr-green: #1B5E32;
+    --pr-red: #EF1C1C;
+    --pr-red-soft: #FFD3D3;
+    --pr-ink: #2B2B2B;
+    --pr-mut: #8F8F8F;
+    --pr-line: #F1ECE0;
+
+    position: relative;
+    padding: 24px 0 64px;
+    font-family: 'Poppins', system-ui, sans-serif;
+    color: var(--pr-ink);
+    background: var(--pr-cream);
+    -webkit-font-smoothing: antialiased;
+
+    /* latar krem selebar layar */
+    box-shadow: 0 0 0 100vmax var(--pr-cream);
+    clip-path: inset(0 -100vmax);
+}
+
+.promo-page *,
+.promo-page *::before,
+.promo-page *::after { box-sizing: border-box; }
+
+.promo-page h1,
+.promo-page h3,
+.promo-page p { margin: 0; }
+
+.promo-page svg { display: block; }
+.promo-page button { font-family: inherit; }
+.promo-page [hidden] { display: none !important; }
+
+.pr-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* =========================================
+   BANNER (LEBIH RAMPING & TIDAK TERLALU TINGGI)
+   ========================================= */
+.pr-banner {
+    display: grid;
+    grid-template-columns: 1.35fr .65fr;
+    align-items: center;
+    gap: 24px;
+    padding: 26px 34px;
+    border-radius: 28px;
+    background: linear-gradient(115deg, #FFE98F 0%, #FFF4C8 60%, #FFFBEA 100%);
+    border: 1px solid #F6E6A6;
+}
+
+.pr-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--pr-orange);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.pr-label svg { width: 12px; height: 12px; }
+
+.pr-banner h1 {
+    max-width: 500px;
+    margin-top: 12px;
+    font-size: clamp(1.45rem, 2.8vw, 2rem);
+    font-weight: 800;
+    line-height: 1.22;
+    letter-spacing: -0.02em;
+}
+
+.pr-banner h1 span { color: var(--pr-green); }
+
+.pr-banner-text > p {
+    max-width: 460px;
+    margin-top: 8px;
+    font-size: .85rem;
+    line-height: 1.65;
+    color: #5E5640;
+}
+
+.pr-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    padding: 10px 20px;
+    border-radius: 13px;
+    font-size: .85rem;
+    font-weight: 700;
+    color: var(--pr-ink);
+    text-decoration: none;
+    background: var(--pr-yellow);
+    transition: background .15s, transform .15s, box-shadow .15s;
+}
+
+.pr-btn svg { width: 16px; height: 16px; transition: transform .15s; }
+.pr-btn:hover { background: var(--pr-yellow-d); transform: translateY(-2px); box-shadow: 0 12px 20px -12px rgba(180, 130, 0, .9); }
+.pr-btn:hover svg { transform: translateX(3px); }
+.pr-btn:focus-visible { outline: 3px solid #FFE08A; outline-offset: 2px; }
+
+.pr-banner-visual { display: grid; place-items: center; }
+
+.pr-discount {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 145px;
+    height: 145px;
+    border: 6px solid #fff;
+    border-radius: 50%;
+    background: var(--pr-yellow);
+    box-shadow: 0 16px 28px -18px rgba(150, 100, 0, .7);
+    animation: prFloat 4.5s ease-in-out infinite;
+}
+
+.pr-discount small { font-size: 9px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #6B4E00; }
+.pr-discount strong { font-size: 2.5rem; font-weight: 800; line-height: 1.05; color: #fff; }
+.pr-discount span { font-size: .92rem; font-weight: 800; color: #6B4E00; }
+
+@keyframes prFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+/* =========================================
+   TAB FILTER
+   ========================================= */
+.pr-section { padding-top: 28px; scroll-margin-top: 90px; }
+
+.pr-tabbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid var(--pr-line);
+}
+
+.pr-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 26px;
+}
+
+.pr-tab {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 2px 12px;
+    border: 0;
+    cursor: pointer;
+    font-size: .98rem;
+    font-weight: 700;
+    color: #5B5B5B;
+    background: transparent;
+    transition: color .2s;
+}
+
+.pr-tab em {
+    min-width: 20px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    font-style: normal;
+    font-size: .65rem;
+    font-weight: 700;
+    text-align: center;
+    color: var(--pr-mut);
+    background: #F2EDDC;
+    transition: all .2s;
+}
+
+.pr-tab::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 4px;
+    border-radius: 4px;
+    background: var(--pr-orange);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .3s cubic-bezier(.2, .8, .2, 1);
+}
+
+.pr-tab:hover { color: var(--pr-orange); }
+.pr-tab.on { color: var(--pr-orange); }
+.pr-tab.on em { color: #fff; background: var(--pr-orange); }
+.pr-tab.on::after { transform: scaleX(1); }
+.pr-tab:focus-visible { outline: 3px solid #FFD2A8; outline-offset: 2px; border-radius: 8px; }
+
+.pr-total {
+    margin-bottom: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: .75rem;
+    font-weight: 600;
+    color: var(--pr-red);
+    background: var(--pr-red-soft);
+    white-space: nowrap;
+}
+
+.pr-total b { font-weight: 800; }
+
+/* =========================================
+   KARTU PRODUK (3 - 4 KARTU PER BARIS)
+   ========================================= */
+.pr-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+    gap: 20px;
+}
+
+@keyframes prUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+}
+
+.pr-card {
+    overflow: hidden;
+    border-radius: 24px;
+    background: #fff;
+    border: 1px solid var(--pr-line);
+    box-shadow: 0 10px 24px -18px rgba(120, 90, 0, .45);
+    animation: prUp .5s ease both;
+    transition: transform .25s, box-shadow .25s;
+}
+
+.pr-card:nth-child(2) { animation-delay: .05s; }
+.pr-card:nth-child(3) { animation-delay: .1s; }
+.pr-card:nth-child(n+4) { animation-delay: .15s; }
+.pr-card.enter { animation: prUp .45s ease both; }
+
+.pr-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 24px 36px -22px rgba(120, 90, 0, .55);
+}
+
+.pr-media {
+    position: relative;
+    aspect-ratio: 16 / 10.5;
+    overflow: hidden;
+    background: linear-gradient(180deg, #BFE6FF 0%, #E9FAFF 65%, #C5E27E 100%);
+}
+
+.pr-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s ease;
+}
+
+.pr-card:hover .pr-media img { transform: scale(1.07); }
+
+/* hati */
+.pr-heart {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    color: #fff;
+    background: var(--pr-red);
+    box-shadow: 0 8px 16px -8px rgba(239, 28, 28, .9);
+    transition: transform .15s, box-shadow .15s;
+}
+
+.pr-heart svg { width: 19px; height: 19px; }
+.pr-heart .heart-line { display: none; }
+.pr-heart:not(.on) .heart-fill { display: none; }
+.pr-heart:not(.on) .heart-line { display: block; }
+.pr-heart:hover { transform: scale(1.08); }
+.pr-heart:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.pr-heart.pop { animation: prPop .4s ease; }
+
+@keyframes prPop {
+    0% { transform: scale(1); }
+    45% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+/* badge diskon */
+.pr-badge {
+    position: absolute;
+    right: 12px;
+    bottom: 10px;
+    z-index: 2;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: .75rem;
+    font-weight: 800;
+    color: #E60000;
+    background: var(--pr-red-soft);
+    border: 1.5px solid #FFEAEA;
+}
+
+/* isi kartu */
+.pr-body {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 16px 16px;
+}
+
+.pr-info { min-width: 0; }
+
+.pr-info h3 {
+    font-size: 1.02rem;
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pr-desc {
+    margin-top: 3px;
+    font-size: .74rem;
+    color: var(--pr-mut);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pr-price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 3px 8px;
+    margin-top: 8px;
+}
+
+.pr-price strong {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--pr-red);
+    letter-spacing: -0.01em;
+}
+
+.pr-price del {
+    font-size: .78rem;
+    font-weight: 500;
+    color: #9B9B9B;
+}
+
+.pr-rating {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 6px;
+    font-size: .8rem;
+    font-weight: 500;
+}
+
+.pr-rating svg { width: 16px; height: 16px; color: var(--pr-yellow); }
+.pr-rating span { color: #6B6B6B; }
+
+/* tombol + */
+.pr-add {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: 0;
+    border-radius: 13px;
+    cursor: pointer;
+    color: var(--pr-ink);
+    background: var(--pr-yellow);
+    transition: background .15s, transform .15s, box-shadow .15s;
+}
+
+.pr-add svg { width: 20px; height: 20px; }
+.pr-add:hover { background: var(--pr-yellow-d); transform: translateY(-2px); box-shadow: 0 10px 18px -10px rgba(180, 130, 0, .95); }
+.pr-add:active { transform: scale(.92); }
+.pr-add:focus-visible { outline: 3px solid #FFE08A; outline-offset: 2px; }
+.pr-add.bump { animation: prBump .35s ease; }
+
+@keyframes prBump {
+    0% { transform: scale(1); }
+    40% { transform: scale(.85) rotate(-6deg); }
+    100% { transform: scale(1); }
+}
+
+/* kosong */
+.pr-empty {
+    padding: 48px 20px;
+    border: 2px dashed #EADFB5;
+    border-radius: 26px;
+    text-align: center;
+    background: #fff;
+}
+
+.pr-empty svg { width: 48px; height: 48px; margin: 0 auto; color: #D9C98A; }
+.pr-empty strong { display: block; margin-top: 12px; font-size: 1rem; font-weight: 700; }
+.pr-empty p { margin-top: 5px; font-size: .84rem; color: var(--pr-mut); }
+
+/* notifikasi kecil */
+.pr-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 28px;
+    z-index: 9999;
+    padding: 11px 20px;
+    border-radius: 999px;
+    font-size: .84rem;
+    font-weight: 600;
+    color: var(--pr-ink);
+    background: var(--pr-yellow);
+    box-shadow: 0 16px 28px -14px rgba(120, 90, 0, .7);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 16px);
+    transition: opacity .25s, transform .25s;
+}
+
+.pr-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* =========================================
+   RESPONSIF
+   ========================================= */
+@media (max-width: 960px) {
+    .pr-grid { gap: 16px; }
+    .pr-banner { grid-template-columns: 1fr; padding: 24px 22px; }
+    .pr-banner-visual { display: none; }
+}
+
+@media (max-width: 560px) {
+    .promo-page { padding: 18px 0 56px; }
+    .pr-wrap { padding: 0 14px; }
+    .pr-banner { padding: 20px 18px; border-radius: 22px; }
+    .pr-tabs { gap: 4px 18px; }
+    .pr-tab { font-size: .9rem; }
+    .pr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .pr-card { border-radius: 20px; }
+    .pr-heart { top: 8px; right: 8px; width: 34px; height: 34px; }
+    .pr-heart svg { width: 17px; height: 17px; }
+    .pr-badge { right: 8px; bottom: 8px; font-size: .7rem; padding: 3px 9px; }
+    .pr-body { padding: 11px 12px 14px; gap: 8px; }
+    .pr-info h3 { font-size: .92rem; }
+    .pr-price strong { font-size: .95rem; }
+    .pr-price del { font-size: .74rem; }
+    .pr-rating { font-size: .74rem; }
+    .pr-rating svg { width: 14px; height: 14px; }
+    .pr-add { width: 38px; height: 38px; border-radius: 11px; }
+    .pr-desc { display: none; }
+}
+
+@media (max-width: 400px) {
+    .pr-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pr-card, .pr-card.enter, .pr-discount, .pr-heart.pop, .pr-add.bump { animation: none; }
+    .pr-card, .pr-tab::after, .pr-toast { transition: none; }
+}

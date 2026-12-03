@@ -1,0 +1,89 @@
+/* Funfull: independent admin and seller presentation, based on supplied mockups. */
+.ff-dash { --ds-sidebar-w: 234px; --ds-cream:#fbf8e7; background:#fbf8e7; }
+.ff-dash .ds-sidebar { background:#e9b000; box-shadow:none; padding:44px 25px 24px; }
+.ff-dash .ds-brand-wrap { margin-bottom:28px; }
+.ff-dash .ds-brand { background:none; box-shadow:none; justify-content:center; padding:0; border-radius:0; }
+.ff-dash .ds-logo-text { font-size:2.8rem; letter-spacing:-.075em; }
+.ff-dash .ds-nav { gap:0; padding:0; }
+.ff-dash .ds-nav-link,.ff-dash .ds-nav-toggle { padding:10px 14px; min-height:40px; border-radius:6px; font-weight:600; font-size:14px; background:transparent; box-shadow:none; }
+.ff-dash .ds-nav-link .ds-nav-ico,.ff-dash .ds-nav-toggle .ds-nav-ico,.ff-dash .ds-nav-badge { display:none; }
+.ff-dash .ds-nav-link.is-active,.ff-dash .ds-nav-group.is-active>.ds-nav-toggle { color:#fff; background:transparent; box-shadow:none; }
+.ff-dash .ds-nav-link:hover,.ff-dash .ds-nav-toggle:hover { background:#ffffff28; }
+.ff-dash .ds-submenu { border:0; margin:0 0 6px 12px; padding:0 0 0 10px; }
+.ff-dash .ds-sublink { padding:3px 9px; font-size:13px; }
+.ff-dash .ds-sidebar-foot { border:0; padding-top:12px; }
+.ff-dash .ds-logout-btn { border:0; background:transparent; box-shadow:none; width:100%; text-align:left; padding:10px 14px; font-size:14px; cursor:pointer; }
+.ff-dash .ds-topbar { position:static; background:transparent; border:0; backdrop-filter:none; padding:18px 40px 0; }
+.ff-dash .ds-page-head h1 { font-size:28px; font-weight:800; }
+.ff-dash .ds-content { padding:18px 40px 40px; max-width:none; gap:24px; }
+.ff-dash .ds-banner { background:#fbe58b; border:0; box-shadow:none; border-radius:12px; min-height:128px; padding:20px 14px; }
+.ff-dash .ds-banner-body { max-width:72%; }
+.ff-dash .ds-banner-body h2 { font-size:28px; }
+.ff-dash .ds-banner-body p { font-size:13px; }
+.ff-dash .ds-banner-blobs { right:0; width:185px; }
+.ff-panel-seller .ds-stat { border:2px solid #f0eded; box-shadow:none; border-radius:12px; padding:12px; gap:8px; }
+.ff-panel-seller .ds-stat-ico { background:transparent; color:#156137; width:34px; height:34px; }
+.ff-panel-seller .ds-stat-val { font-size:clamp(16px,1.7vw,24px); }
+.ff-panel-seller .ds-card { border:2px solid #f0eded; border-radius:12px; box-shadow:none; }
+@media(max-width: 1100px) { .ff-dash .ds-content {padding:18px 24px 32px;} .ff-dash .ds-topbar{padding:18px 24px 0;} }
+@media(max-width: 760px) { .ff-dash .ds-sidebar{padding:25px 18px;} .ff-dash .ds-content{padding:16px;} .ff-dash .ds-topbar{padding:16px 16px 0;} .ff-dash .ds-banner-body{max-width:100%;} .ff-dash .ds-banner-blobs{opacity:.15;} .ff-dash .ds-banner-body h2{font-size:23px;} }
+/* Admin only: platform oversight, not store operations. */
+.ff-panel-admin { --ds-sidebar-w: 260px; }
+.ff-panel-admin .ds-nav-link .ds-nav-ico,.ff-panel-admin .ds-nav-toggle .ds-nav-ico {display:block;flex-shrink:0;}
+.ff-panel-admin .ds-sidebar {padding-left:16px;padding-right:16px;}
+.ff-panel-admin .ds-nav-link.is-active,.ff-panel-admin .ds-nav-group.is-active>.ds-nav-toggle {background:#fff6d6;color:#145a38;}
+.ff-panel-admin .ds-nav-link,.ff-panel-admin .ds-nav-toggle {font-size:13px;}
+.ff-panel-admin .ds-stat-val {font-size:clamp(19px,2vw,28px);}
+.ff-admin-chart {display:flex;gap:12px;align-items:end;height:205px;padding:10px 5px;}
+.ff-admin-bar {flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;}
+.ff-admin-bar-track {height:140px;width:100%;max-width:44px;background:#f8f4df;border-radius:7px;display:flex;align-items:flex-end;overflow:hidden;}
+.ff-admin-bar-track span {display:block;width:100%;background:#e9b000;border-radius:7px 7px 0 0;}
+.ff-admin-shortcuts {display:grid;gap:8px;}
+.ff-admin-shortcuts a {display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border:1px solid #eee6cf;border-radius:10px;color:inherit;text-decoration:none;}
+.ff-admin-shortcuts a:hover {background:#fbf8e7;}
+.ff-admin-shortcuts small {display:block;color:#756b58;font-size:12px;margin-top:3px;}
+.ff-panel-seller {
+    --ds-sidebar-w: 260px;
+}
+
+.ff-panel-seller .ds-sidebar {
+    padding-left: 16px;
+    padding-right: 16px;
+}
+
+.ff-panel-seller .ds-nav-link,
+.ff-panel-seller .ds-nav-toggle {
+    min-height: 43px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.ff-panel-seller .ds-nav-link .ds-nav-ico,
+.ff-panel-seller .ds-nav-toggle .ds-nav-ico {
+    display: block;
+    flex-shrink: 0;
+}
+
+.ff-panel-seller .ds-nav-link.is-active,
+.ff-panel-seller .ds-nav-group.is-active > .ds-nav-toggle {
+    background: #fff6d6;
+    color: #145a38;
+}
+
+.ff-panel-seller .ds-nav-link:hover,
+.ff-panel-seller .ds-nav-toggle:hover {
+    background: #ffffff28;
+}
+
+.ff-panel-seller .ds-nav {
+    overflow-y: auto;
+}
+
+.ff-panel-seller .ds-logout-btn {
+    min-height: 42px;
+    border-radius: 13px;
+    font-size: 13.5px;
+    font-weight: 700;
+}

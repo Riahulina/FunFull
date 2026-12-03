@@ -1,0 +1,386 @@
+/* =========================================
+   FUNFULL - NAVBAR (PROPORSIONAL & RAMPING)
+   ========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap');
+
+.funfull-navbar {
+    --nv-yellow: #E8B50A;
+    --nv-yellow-d: #D2A008;
+    --nv-yellow-soft: #FFF3C7;
+    --nv-green: #1B5E32;
+    --nv-orange: #F97316;
+    --nv-red: #EF1C1C;
+    --nv-ink: #231F20;
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    font-family: 'Poppins', system-ui, sans-serif;
+    background-color: #FFFFFF;
+    border-radius: 0 0 28px 28px;
+    box-shadow: 0 10px 24px -18px rgba(120, 90, 0, 0.45);
+    transition: box-shadow 0.25s ease;
+    -webkit-font-smoothing: antialiased;
+}
+
+.funfull-navbar.scrolled {
+    box-shadow: 0 16px 30px -18px rgba(120, 90, 0, 0.6);
+}
+
+.funfull-navbar *,
+.funfull-navbar *::before,
+.funfull-navbar *::after {
+    box-sizing: border-box;
+}
+
+.funfull-navbar a { text-decoration: none; }
+.funfull-navbar svg { display: block; }
+.funfull-navbar button { font-family: inherit; }
+
+.navbar-container {
+    max-width: 1240px;
+    min-height: 72px; /* dirampingkan dari 88px */
+    padding: 0 24px;
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+
+/* LOGO */
+.navbar-logo {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+    padding-bottom: 6px;
+    line-height: 1;
+}
+
+.logo-text {
+    font-family: 'Fredoka', 'Poppins', sans-serif;
+    font-size: 1.8rem; /* dirampingkan dari 2.15rem */
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    transition: transform 0.25s ease;
+}
+
+.logo-text b {
+    font-weight: 700;
+    color: var(--nv-green);
+}
+
+.logo-text i {
+    font-style: normal;
+    color: var(--nv-orange);
+}
+
+.logo-swoosh {
+    position: absolute;
+    right: 2px;
+    bottom: -1px;
+    width: 62%;
+    height: 10px;
+    color: var(--nv-orange);
+    transition: transform 0.3s ease;
+    transform-origin: right center;
+}
+
+.navbar-logo:hover .logo-text { transform: translateY(-2px) rotate(-1.5deg); }
+.navbar-logo:hover .logo-swoosh { transform: scaleX(1.12); }
+.navbar-logo:focus-visible { outline: 3px solid #FFE08A; outline-offset: 4px; border-radius: 10px; }
+
+
+/* NAVIGATION */
+.navbar-menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    margin-left: auto;
+}
+
+.nav-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 9px 18px; /* dirampingkan dari 12px 24px */
+    border-radius: 999px;
+
+    color: var(--nv-ink);
+    font-size: 0.9rem; /* dirampingkan dari 1rem */
+    font-weight: 600;
+
+    white-space: nowrap;
+    transition: background-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+
+.nav-link:hover {
+    background-color: var(--nv-yellow-soft);
+    transform: translateY(-1px);
+}
+
+.nav-link:active { transform: scale(0.97); }
+
+.nav-link.active {
+    background-color: var(--nv-yellow);
+    color: var(--nv-ink);
+}
+
+.nav-link.active:hover { background-color: var(--nv-yellow-d); }
+
+.nav-link:focus-visible {
+    outline: 3px solid #FFE08A;
+    outline-offset: 2px;
+}
+
+
+/* NAVBAR ACTIONS */
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: 6px;
+}
+
+.navbar-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px; /* dirampingkan dari 46px */
+    height: 40px;
+    padding: 0;
+
+    background: transparent;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+
+    color: var(--nv-yellow);
+    transition: background-color 0.2s ease;
+}
+
+.navbar-icon svg {
+    width: 24px; /* dirampingkan dari 29px */
+    height: 24px;
+    transform-origin: 50% 12%;
+}
+
+.navbar-icon:hover { background-color: var(--nv-yellow-soft); }
+.navbar-icon:hover svg { animation: nvRing 0.7s ease; }
+.navbar-icon:focus-visible { outline: 3px solid #FFE08A; outline-offset: 2px; }
+
+@keyframes nvRing {
+    0%, 100% { transform: rotate(0); }
+    20% { transform: rotate(14deg); }
+    40% { transform: rotate(-12deg); }
+    60% { transform: rotate(8deg); }
+    80% { transform: rotate(-5deg); }
+}
+
+.notification-dot {
+    position: absolute;
+    top: 7px;
+    right: 8px;
+
+    width: 9px;
+    height: 9px;
+
+    background-color: var(--nv-red);
+    border: 2px solid #FFFFFF;
+    border-radius: 50%;
+}
+
+
+/* PROFILE */
+.navbar-profile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px; /* dirampingkan dari 46px */
+    height: 40px;
+    padding: 0;
+
+    background: #FFFFFF;
+    border: 2px solid var(--nv-yellow);
+    border-radius: 50%;
+    cursor: pointer;
+    color: var(--nv-yellow);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.navbar-profile svg {
+    width: 22px; /* dirampingkan dari 27px */
+    height: 22px;
+}
+
+.navbar-profile:hover {
+    transform: scale(1.07);
+    background-color: var(--nv-yellow-soft);
+}
+
+.navbar-profile:focus-visible { outline: 3px solid #FFE08A; outline-offset: 2px; }
+
+
+/* MOBILE MENU BUTTON */
+.mobile-menu-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+    padding: 0;
+
+    background: var(--nv-yellow-soft);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    color: var(--nv-ink);
+    transition: background-color 0.2s ease;
+}
+
+.mobile-menu-toggle svg {
+    width: 22px;
+    height: 22px;
+}
+
+.mobile-menu-toggle:hover { background: #FFE9A0; }
+.mobile-menu-toggle:focus-visible { outline: 3px solid #FFE08A; outline-offset: 2px; }
+
+.mobile-menu-toggle .ico-close { display: none; }
+.mobile-menu-toggle[aria-expanded="true"] .ico-menu { display: none; }
+.mobile-menu-toggle[aria-expanded="true"] .ico-close { display: block; }
+
+
+/* TABLET */
+@media (max-width: 1024px) {
+    .navbar-container {
+        gap: 12px;
+    }
+
+    .navbar-menu { gap: 2px; }
+
+    .nav-link {
+        padding: 8px 14px;
+        font-size: 0.86rem;
+    }
+
+    .logo-text { font-size: 1.65rem; }
+}
+
+
+/* MOBILE */
+@media (max-width: 860px) {
+    .navbar-container {
+        position: relative;
+        min-height: 66px;
+        padding: 0 18px;
+    }
+
+    .navbar-actions {
+        margin-left: auto;
+        gap: 8px;
+    }
+
+    .mobile-menu-toggle { display: flex; }
+
+    .navbar-menu {
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 16px;
+        right: 16px;
+        margin-left: 0;
+
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+
+        padding: 12px;
+        background-color: #FFFFFF;
+
+        border: 1px solid #F3EDD3;
+        border-radius: 24px;
+        box-shadow: 0 22px 36px -20px rgba(120, 90, 0, 0.55);
+    }
+
+    .navbar-menu.show {
+        display: flex;
+        animation: nvMenuIn 0.25s ease both;
+    }
+
+    @keyframes nvMenuIn {
+        from { opacity: 0; transform: translateY(-8px); }
+        to { opacity: 1; transform: none; }
+    }
+
+    .nav-link {
+        justify-content: flex-start;
+        padding: 12px 18px;
+        font-size: 0.92rem;
+    }
+}
+
+@media (max-width: 380px) {
+    .navbar-container { padding: 0 14px; }
+
+    .logo-text { font-size: 1.55rem; }
+
+    .navbar-icon,
+    .navbar-profile,
+    .mobile-menu-toggle {
+        width: 36px;
+        height: 36px;
+    }
+
+    .navbar-icon svg { width: 21px; height: 21px; }
+    .navbar-profile svg { width: 20px; height: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .funfull-navbar,
+    .logo-text,
+    .logo-swoosh,
+    .nav-link,
+    .navbar-profile { transition: none; }
+
+    .navbar-icon:hover svg,
+    .navbar-menu.show { animation: none; }
+}
+
+.funfull-navbar .nav-link {
+    min-height: 43px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    background: transparent;
+    box-shadow: none;
+    transition: background-color .2s, color .2s;
+}
+
+.funfull-navbar .nav-link.active,
+.funfull-navbar .nav-link.active:hover {
+    background: #fff6d6;
+    color: #145a38;
+}
+
+.funfull-navbar .nav-link:hover {
+    background: #fff6d6;
+    color: #145a38;
+    transform: none;
+}
+
+.funfull-navbar .nav-link:focus-visible {
+    outline: 3px solid #8a6900;
+    outline-offset: 3px;
+}
